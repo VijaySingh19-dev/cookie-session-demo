@@ -1,11 +1,11 @@
-# 🍪 Cookie & Session Demo (Express.js)
+# 🍪 Cookie & Session Management Demo (Express.js)
 
-This project demonstrates **state management in backend development** using:
+A beginner-friendly backend project demonstrating **state management in web applications** using:
 
-* Cookies (client-side storage)
-* Sessions (server-side storage)
+* 🍪 Cookies (client-side storage)
+* 🧠 Sessions (server-side storage)
 
-Built using Express.js.
+Built with **Express.js** using a clean **Routes + Controllers structure**.
 
 ---
 
@@ -15,78 +15,116 @@ Built using Express.js.
 
 * Set user name using cookies
 * Track number of visits
+* Persist data across requests
 * Reset cookies
 
 ### 🧠 Session-Based System
 
 * Login using session
-* Persistent user authentication
-* Profile access control
+* Persistent authentication
+* Protected profile route
 * Logout functionality
 
 ---
 
 ## 📁 Project Structure
 
-```
+```id="e3n2df"
 cookie-session-demo/
-│── app.js
+│── controllers/
+│   ├── cookieController.js
+│   └── sessionController.js
+│
 │── routes/
 │   ├── cookieRoutes.js
 │   └── sessionRoutes.js
+│
+│── app.js
+│── package.json
+│── package-lock.json
+│── .env
+│── .gitignore
+│── README.md
 ```
 
 ---
 
 ## ⚙️ Installation
 
-```bash
+### 1. Clone the repository
+
+```id="t9yb0h"
+git clone https://github.com/YOUR_USERNAME/cookie-session-demo.git
+cd cookie-session-demo
+```
+
+### 2. Install dependencies
+
+```id="qk7q2f"
 npm install
+```
+
+### 3. Setup environment variables
+
+Create a `.env` file:
+
+```id="9a9l7x"
+PORT=3000
+SESSION_SECRET=your_secret_here
+```
+
+---
+
+### 4. Run the server
+
+```id="u5v0jz"
 node app.js
 ```
 
 Server runs at:
 
-```
+```id="l0r3di"
 http://localhost:3000
 ```
 
 ---
 
-## 🔗 Routes
+## 🔗 API Routes
 
-### 🍪 Cookie Routes
+### 🍪 Cookie Routes (`/cookies`)
 
-| Route                          | Description      |
-| ------------------------------ | ---------------- |
-| `/cookies/`                    | Home             |
-| `/cookies/set-name?name=Vijay` | Set name         |
-| `/cookies/visit`               | Increment visits |
-| `/cookies/reset`               | Clear cookies    |
-
----
-
-### 🧠 Session Routes
-
-| Route                       | Description |
-| --------------------------- | ----------- |
-| `/session/`                 | Home        |
-| `/session/login?name=Vijay` | Login       |
-| `/session/profile`          | Profile     |
-| `/session/logout`           | Logout      |
+| Route                          | Description           |
+| ------------------------------ | --------------------- |
+| `/cookies/`                    | Home                  |
+| `/cookies/set-name?name=Vijay` | Set user name         |
+| `/cookies/visit`               | Increment visit count |
+| `/cookies/reset`               | Clear cookies         |
 
 ---
 
-## 🔄 Flow Examples
+### 🧠 Session Routes (`/session`)
 
-### Cookies
+| Route                       | Description  |
+| --------------------------- | ------------ |
+| `/session/`                 | Home         |
+| `/session/login?name=Vijay` | Login        |
+| `/session/profile`          | View profile |
+| `/session/logout`           | Logout       |
+
+---
+
+## 🔄 Example Flow
+
+### Cookies Flow
 
 1. Set name
-2. Visit multiple times
+2. Visit `/visit` multiple times
 3. Count increases
 4. Reset cookies
 
-### Sessions
+---
+
+### Sessions Flow
 
 1. Login
 2. Access profile
@@ -95,34 +133,17 @@ http://localhost:3000
 
 ---
 
-## 🧠 Key Concepts
-
-| Concept  | Cookies       | Sessions    |
-| -------- | ------------- | ----------- |
-| Storage  | Client        | Server      |
-| Data     | Actual values | Session ID  |
-| Security | Less secure   | More secure |
-
----
-
-## 🎯 Learning Outcome
-
-* Understanding HTTP stateless nature
-* Managing user state
-* Implementing authentication basics
-
----
-
-## 📌 Future Improvements
+## 🚧 Future Improvements
 
 * Add MongoDB for user storage
-* Implement password-based login
-* Use JWT authentication
+* Implement password-based authentication
+* Use JWT for token-based auth
+* Add middleware for route protection
 
 ---
 
 ## 👨‍💻 Author
 
-VIJAY
+VIJAY 
 
-Backend learning project demonstrating cookies and sessions.
+Backend learning project demonstrating cookies and sessions using Express.js.
